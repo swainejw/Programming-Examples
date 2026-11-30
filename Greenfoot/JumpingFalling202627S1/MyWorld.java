@@ -10,9 +10,34 @@ public class MyWorld extends World
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
         super(600, 400, 1, false); 
         addObject(tx, 300, 340);
+        
+        // bottom platform (y=380)
         for (int x = 0; x < 30; x++)
         {
             addObject(new Brick(), 10 + 20*x, 380);
+        }
+        
+        // first platform (y=280)
+        for (int x = 5; x < 25; x++)
+        {
+            addObject(new Brick(), 10 + 20*x, 280);
+        }
+        
+        // second platform (y=180)
+        for (int x = 0; x < 10; x++)
+        {
+            addObject(new Brick(), 10 + 20*x, 180);
+        }
+        
+        for (int x = 20; x < 30; x++)
+        {
+            addObject(new Brick(), 10 + 20*x, 180);
+        }
+        
+        // third platform (y=80)
+        for (int x = 5; x < 25; x++)
+        {
+            addObject(new Brick(), 10 + 20*x, 80);
         }
     }
     
@@ -20,7 +45,7 @@ public class MyWorld extends World
     {
         if (t.millisElapsed() > 1000)
         {
-            addObject(new Balloon(), 800, 40);
+            addObject(new Balloon(), 800, Greenfoot.getRandomNumber(100));
             t.mark();
         }
     }
