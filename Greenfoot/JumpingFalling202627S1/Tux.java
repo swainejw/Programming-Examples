@@ -25,20 +25,9 @@ public class Tux extends Actor
         // 0 if on the platform)
         gr++;
         
-        // did Tux hit a balloon
-        Balloon bal = (Balloon) getOneIntersectingObject(Balloon.class);
-        if (bal != null)
-        {
-            getWorld().removeObject(bal);
-        }
+        checkBalloon();
+        checkBrick();
         
-        // did Tux hit a brick?
-        Brick b = (Brick) getOneIntersectingObject(Brick.class);
-        if (b != null)
-        {
-            gr = 0;
-            onGround = true;
-        }
     }
     
     public void mvLeftRight()
@@ -50,6 +39,27 @@ public class Tux extends Actor
         if (Greenfoot.isKeyDown("left"))
         {
             setLocation(getX() - 5, getY());
+        }
+    }
+    
+    public void checkBalloon()
+    {
+        // did Tux hit a balloon
+        Balloon bal = (Balloon) getOneIntersectingObject(Balloon.class);
+        if (bal != null)
+        {
+            getWorld().removeObject(bal);
+        }
+    }
+    
+    public void checkBrick()
+    {
+        // did Tux hit a brick?
+        Brick b = (Brick) getOneIntersectingObject(Brick.class);
+        if (b != null)
+        {
+            gr = 0;
+            onGround = true;
         }
     }
 }
