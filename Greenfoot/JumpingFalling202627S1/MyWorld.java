@@ -8,36 +8,36 @@ public class MyWorld extends World
     public MyWorld()
     {    
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
-        super(600, 400, 1, false); 
-        addObject(tx, 300, 340);
+        super(600, 500, 1, false); 
+        addObject(tx, 300, 440);
         
-        // bottom platform (y=380)
+        // bottom platform (y=480)
         for (int x = 0; x < 30; x++)
         {
-            addObject(new Brick(), 10 + 20*x, 380);
+            addObject(new Brick(), 10 + 20*x, 480);
         }
         
         // first platform (y=280)
         for (int x = 5; x < 25; x++)
         {
-            addObject(new Brick(), 10 + 20*x, 280);
+            addObject(new Brick(), 10 + 20*x, 350);
         }
         
         // second platform (y=180)
         for (int x = 0; x < 10; x++)
         {
-            addObject(new Brick(), 10 + 20*x, 180);
+            addObject(new Brick(), 10 + 20*x, 230);
         }
         
         for (int x = 20; x < 30; x++)
         {
-            addObject(new Brick(), 10 + 20*x, 180);
+            addObject(new Brick(), 10 + 20*x, 230);
         }
         
         // third platform (y=80)
         for (int x = 5; x < 25; x++)
         {
-            addObject(new Brick(), 10 + 20*x, 80);
+            addObject(new Brick(), 10 + 20*x, 100);
         }
     }
     

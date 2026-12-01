@@ -1,41 +1,104 @@
-import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
+import greenfoot.*;
 
 public class Tux extends Actor
 {
     int gr = 0;
-    boolean onGround = true;
-    
+    int jumpStrength = -18;
+    boolean onGround = false;
+
     public void act()
     {
-        // allow user to move Tux L and R
+        // Horizonal movement
         mvLeftRight();
-        
-        // is the user trying to jump?
+
+        // Jump if you can
         if (Greenfoot.isKeyDown("space") && onGround)
         {
-            // set y move variable to -20
-            gr = -20;
+            gr = jumpStrength;
             onGround = false;
         }
-        
-        // move in the y-direction by 'gr' (remember that
-        // gr is 0 if we're on the platform)
-        setLocation(getX() , getY() + gr);
-        // keep adding 1 to gr (remember, it resets to 
-        // 0 if on the platform)
-        gr++;
-        
+
+        // Vertical movement
+        setLocation(getX(), getY() + gr);
+
+        // Check platform collisions (lots to look at here)
+        checkPlatforms();
+
+        // Apply gravity if not on ground
+        if (onGround == false)
+        {
+            gr++;
+        }
+
+        // Check for balloon intersection
         checkBalloon();
-        checkBrick();
         
     }
-    
+
+    public void checkPlatforms()
+    {
+        Brick b = (Brick) getOneIntersectingObject(Brick.class);
+        // if you DID hit a brick, we need to know - going up OR down.
+        if (b != null)
+        {
+            // Landing on a platform (going down)
+            if (gr > 0)
+            {
+                // As long as you're intersecting with the brick, move up
+                // until you're not
+                while (b != null)
+                {
+                    setLocation(getX(), getY() - 1);
+                    b = (Brick) getOneIntersectingObject(Brick.class);
+                }
+
+                gr = 0;
+                onGround = true;
+            }
+
+            // Hitting the underside of a platform (hitting your head)
+            else if (gr < 0)
+            {
+                // As long as you're intersecting with the brick, move down
+                // until you're not
+                while (b != null)
+                {
+                    setLocation(getX(), getY() + 1);
+                    b = (Brick) getOneIntersectingObject(Brick.class);
+                }
+
+                gr = 0;
+                onGround = false;
+            }
+        }
+        else
+        {
+            // if you DID NOT hit a brick, is there a brick right below you?
+            // This is a test to see if you're "standing" on a platform
+            Brick below = (Brick) getOneObjectAtOffset(
+                0, getImage().getHeight() / 2 + 1, Brick.class
+            );
+
+            // if there is a brick below you, be still
+            if (below != null)
+            {
+                gr = 0;
+                onGround = true;
+            }
+            else // if not, you're not on the ground - keep falling
+            {
+                onGround = false;
+            }
+        }
+    }
+
     public void mvLeftRight()
     {
         if (Greenfoot.isKeyDown("right"))
         {
             setLocation(getX() + 5, getY());
         }
+
         if (Greenfoot.isKeyDown("left"))
         {
             setLocation(getX() - 5, getY());
@@ -44,22 +107,11 @@ public class Tux extends Actor
     
     public void checkBalloon()
     {
-        // did Tux hit a balloon
+        // Remove balloon if touching one
         Balloon bal = (Balloon) getOneIntersectingObject(Balloon.class);
         if (bal != null)
         {
             getWorld().removeObject(bal);
-        }
-    }
-    
-    public void checkBrick()
-    {
-        // did Tux hit a brick?
-        Brick b = (Brick) getOneIntersectingObject(Brick.class);
-        if (b != null)
-        {
-            gr = 0;
-            onGround = true;
         }
     }
 }
