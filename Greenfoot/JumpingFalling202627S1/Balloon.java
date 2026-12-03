@@ -14,6 +14,6 @@ public class Balloon extends Actor
      */
     public void act()
     {
-        setLocation(getX() - 5, getY());
+        setLocation(getX() - 5, getY() - 4);
     }
 }

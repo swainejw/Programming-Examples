@@ -108,10 +108,31 @@ public class Tux extends Actor
     public void checkBalloon()
     {
         // Remove balloon if touching one
-        Balloon bal = (Balloon) getOneIntersectingObject(Balloon.class);
-        if (bal != null)
+        Balloon bal1 = (Balloon) getOneIntersectingObject(Balloon.class);
+        if (bal1 != null)
         {
-            getWorld().removeObject(bal);
+            setLocation(300, 440);
+            getWorld().removeObject(bal1);
+        }
+        
+        // Remove balloon if touching one
+        Balloon2 bal2 = (Balloon2) getOneIntersectingObject(Balloon2.class);
+        if (bal2 != null)
+        {
+            setLocation(300, 440);
+            getWorld().removeObject(bal2);
+        }
+        
+        Portal p = (Portal) getOneIntersectingObject(Portal.class);
+        if (p != null)
+        {
+            Greenfoot.setWorld(new Level2());
+        }
+        
+        StartPortal p2 = (StartPortal) getOneIntersectingObject(StartPortal.class);
+        if (p2 != null)
+        {
+            Greenfoot.setWorld(new Level1());
         }
     }
 }

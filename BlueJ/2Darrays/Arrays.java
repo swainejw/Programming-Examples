@@ -1,13 +1,15 @@
+import java.util.ArrayList;
+
 public class Arrays
 {
     public static void main(String[] args)
     {
         Integer[] example = new Integer[8];
         int[] example2 = new int[8];
+        example[4];
         
-        int t = 0; // primitive
-        Integer s = 0; // non-primitive
-        
+        ArrayList<Integer> example3 = new ArrayList<>();
+        example3.get(4);
         
         
         // int[] example = new int[8];
