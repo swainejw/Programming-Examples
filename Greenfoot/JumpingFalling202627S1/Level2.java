@@ -6,6 +6,7 @@ public class Level2 extends World
     SimpleTimer t1 = new SimpleTimer();
     SimpleTimer t2 = new SimpleTimer();
     int bombSpawnTime1 = 1000 + Greenfoot.getRandomNumber(1000);
+    
     public Level2()
     {    
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
@@ -71,7 +72,7 @@ public class Level2 extends World
     {
         if (t1.millisElapsed() > bombSpawnTime1)
         {
-            addObject(new Bomb(), 599, 0);
+            addObject(new Bomb(), 300, 0);
             t1.mark();
             bombSpawnTime1 = 1000 + Greenfoot.getRandomNumber(4000);
         }

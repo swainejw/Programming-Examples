@@ -11,15 +11,16 @@ public class Bomb extends Actor
     int gr = 0;
     boolean onGround = false;
     int xSp = 4;
-    
+
     public Bomb()
     {
         getImage().scale(20,20);
     }
-    
+
     public void act()
     {
         // Horizontal movement
+        turn(4);
         setLocation(getX() - xSp, getY());
         if (getX() < 5 || getX() > getWorld().getWidth() - 5)
         {
@@ -30,7 +31,7 @@ public class Bomb extends Actor
             getWorld().removeObject(this);
             return;
         }
-        
+
         // Vertical movement
         setLocation(getX(), getY() + gr);
 
@@ -43,7 +44,7 @@ public class Bomb extends Actor
             gr++;
         }
     }
-    
+
     public void checkPlatforms()
     {
         Brick b = (Brick) getOneIntersectingObject(Brick.class);
@@ -85,8 +86,8 @@ public class Bomb extends Actor
             // if you DID NOT hit a brick, is there a brick right below you?
             // This is a test to see if you're "standing" on a platform
             Brick below = (Brick) getOneObjectAtOffset(
-                0, getImage().getHeight() / 2 + 1, Brick.class
-            );
+                    0, getImage().getHeight() / 2 + 1, Brick.class
+                );
 
             // if there is a brick below you, be still
             if (below != null)
